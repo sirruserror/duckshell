@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Toggle the crosshair overlay on/off and update the running daemon.
+set -euo pipefail
+
+cfg="$HOME/.config/niri-crosshair/config.json"
+if [ ! -f "$cfg" ]; then
+    mkdir -p "$(dirname "$cfg")"
+    printf '%s\n' '{"enabled": false}' > "$cfg"
+fi
+
+python3 - "$cfg" <<'PY'
+import json, sys
+path = sys.argv[1]
+try:
+    with open(path) as handle:
+        data = json.load(handle)
+except Exception:
+    data = {}
+data["enabled"] = not bool(data.get("enabled", False))
+with open(path, "w") as handle:
+    json.dump(data, handle, indent=2)
+PY
+
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/niri-crosshair.pid"
+pid=$(cat "$pidfile" 2>/dev/null || true)
+if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+    kill -USR1 "$pid" 2>/dev/null || true
+else
+    "$HOME/.local/bin/niri-crosshair"
+fi

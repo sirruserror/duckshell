@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Toggle screen recording of the focused output with wf-recorder (VAAPI + PipeWire audio).
+set -euo pipefail
+
+runtime="${XDG_RUNTIME_DIR:-/tmp}"
+pidfile="$runtime/screen-record.pid"
+pathfile="$runtime/screen-record.path"
+logfile="$runtime/screen-record.log"
+outdir="$HOME/Videos/Recordings"
+wfr="$HOME/.local/bin/wf-recorder"
+if [[ ! -x "$wfr" ]]; then
+    wfr="$(command -v wf-recorder 2>/dev/null || true)"
+fi
+
+mkdir -p "$outdir"
+exec 9>"$runtime/screen-record.lock"
+flock -n 9 || exit 0
+
+notify() {
+    notify-send -a "Screen Recorder" "$1" "$2" 2>/dev/null || true
+}
+
+if [[ -f "$pidfile" ]]; then
+    pid="$(cat "$pidfile" 2>/dev/null || true)"
+    if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null \
+        && [[ "$(cat "/proc/$pid/comm" 2>/dev/null || true)" == wf-recorder* ]]; then
+        path="$(cat "$pathfile" 2>/dev/null || true)"
+        kill -INT "$pid" 2>/dev/null || true
+        for _ in {1..80}; do
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 0.1
+        done
+        kill -0 "$pid" 2>/dev/null && kill -TERM "$pid" 2>/dev/null || true
+        rm -f "$pidfile" "$pathfile"
+        notify "Recording saved" "$(basename "${path:-recording}")"
+        exit 0
+    fi
+    rm -f "$pidfile" "$pathfile"
+fi
+
+if [[ ! -x "$wfr" ]]; then
+    notify "Recording failed" "wf-recorder not found at $wfr"
+    exit 1
+fi
+
+output="$(niri msg --json focused-output 2>/dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin).get("name", ""))' 2>/dev/null || true)"
+file="$outdir/Recording-$(date +%Y-%m-%d_%H-%M-%S).mp4"
+common=(-f "$file" -a --audio-backend=pipewire)
+if [[ -n "$output" ]]; then
+    common=(-o "$output" "${common[@]}")
+fi
+
+start_wfr() {
+    nohup "$wfr" "$@" >"$logfile" 2>&1 9>&- &
+    pid=$!
+    sleep 0.5
+    kill -0 "$pid" 2>/dev/null
+}
+
+if ! start_wfr "${common[@]}" -c h264_vaapi -d /dev/dri/renderD128; then
+    # VAAPI cannot transpose rotated outputs; fall back to software encoding.
+    if ! start_wfr "${common[@]}" -c libx264 -p preset=veryfast -p crf=25; then
+        reason="$(tail -n 1 "$logfile" 2>/dev/null | cut -c1-140)"
+        notify "Recording failed" "${reason:-wf-recorder exited immediately}"
+        exit 1
+    fi
+fi
+
+printf '%s\n' "$pid" >"$pidfile"
+printf '%s\n' "$file" >"$pathfile"
+notify "Recording started" "$(basename "$file")${output:+ · $output}"

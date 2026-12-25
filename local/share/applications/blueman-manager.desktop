@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bluetooth Manager
+Comment=Manage Bluetooth adapters, devices and connections (Blueman)
+Exec=/home/tuff/.local/bin/blueman-manager
+Icon=blueman
+Terminal=false
+StartupNotify=true
+Categories=GTK;GNOME;Settings;HardwareSettings;

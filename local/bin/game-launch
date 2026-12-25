@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Launch a game with GameMode, gaming environment variables and optional MangoHud.
+# Usage: game-launch <command> [args...]
+#        game-launch %command%    (Steam launch options)
+set -euo pipefail
+
+if [ "$#" -eq 0 ]; then
+    echo "usage: game-launch <command> [args...]" >&2
+    exit 2
+fi
+
+# Immediate equivalents of ~/.config/environment.d/90-gaming.conf.
+export MESA_SHADER_CACHE_MAX_SIZE="${MESA_SHADER_CACHE_MAX_SIZE:-8G}"
+export WINEFSYNC="${WINEFSYNC:-1}"
+export WINEESYNC="${WINEESYNC:-1}"
+export PROTON_USE_WINED3D="${PROTON_USE_WINED3D:-0}"
+export DXVK_STATE_CACHE="${DXVK_STATE_CACHE:-1}"
+
+cmd=("$@")
+
+# Optional HUD: disable with GAME_LAUNCH_HUD=0.
+if [ "${GAME_LAUNCH_HUD:-1}" = "1" ] && command -v mangohud >/dev/null 2>&1; then
+    cmd=(mangohud "${cmd[@]}")
+fi
+
+if command -v gamemoderun >/dev/null 2>&1; then
+    cmd=(gamemoderun "${cmd[@]}")
+fi
+
+# Run the game in a high CPU/IO weight cgroup scope when the user manager allows it.
+if [ "${GAME_LAUNCH_SCOPE:-1}" = "1" ] && command -v systemd-run >/dev/null 2>&1; then
+    if systemd-run --user --scope --quiet -p CPUWeight=10000 -p IOWeight=10000 -- true >/dev/null 2>&1; then
+        exec systemd-run --user --scope --quiet -p CPUWeight=10000 -p IOWeight=10000 -- "${cmd[@]}"
+    fi
+fi
+
+exec "${cmd[@]}"

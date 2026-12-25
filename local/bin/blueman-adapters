@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+export PYTHONPATH="$HOME/.local/opt/blueman/usr/lib/python3.14/site-packages${PYTHONPATH:+:$PYTHONPATH}"
+export GSETTINGS_SCHEMA_DIR="$HOME/.local/share/glib-2.0/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
+export XDG_DATA_DIRS="$HOME/.local/opt/blueman/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+exec python3 "$HOME/.local/opt/blueman/usr/bin/blueman-adapters" "$@"

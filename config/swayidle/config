@@ -1,0 +1,5 @@
+# Lock after 10 minutes, power off displays after 15 minutes.
+timeout 600 '/home/tuff/.local/bin/niri-lock'
+timeout 900 '/usr/sbin/niri msg action power-off-monitors'
+before-sleep '/home/tuff/.local/bin/niri-lock'
+after-resume '/usr/sbin/niri msg action power-on-monitors'

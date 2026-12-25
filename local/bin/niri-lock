@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Launch the duckshell KDE-style lock screen, detached.
+set -euo pipefail
+
+log="${XDG_RUNTIME_DIR:-/tmp}/niri-lock.log"
+setsid -f /usr/bin/python3 /home/tuff/.config/niri-lock/lock_screen.py </dev/null >"$log" 2>&1

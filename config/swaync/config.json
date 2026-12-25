@@ -1,0 +1,102 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "ignore-gtk-theme": true,
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "layer-shell-cover-screen": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 66,
+  "control-center-margin-bottom": 16,
+  "control-center-margin-right": 14,
+  "control-center-margin-left": 14,
+  "notification-2fa-action": true,
+  "notification-inline-replies": true,
+  "notification-body-image-height": 120,
+  "notification-body-image-width": 220,
+  "timeout": 8,
+  "timeout-low": 5,
+  "timeout-critical": 0,
+  "fit-to-screen": false,
+  "relative-timestamps": true,
+  "control-center-width": 420,
+  "control-center-height": 820,
+  "notification-window-width": 400,
+  "keyboard-shortcuts": true,
+  "notification-grouping": true,
+  "image-visibility": "when-available",
+  "transition-time": 300,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "text-empty": "You're all caught up",
+  "script-fail-notify": true,
+  "widgets": [
+    "title",
+    "dnd",
+    "buttons-grid",
+    "mpris",
+    "volume",
+    "calendar",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Control Centre",
+      "clear-all-button": true,
+      "button-text": "Clear"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "buttons-grid": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "󰤨",
+          "type": "toggle",
+          "active": true,
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
+          "update-command": "sh -c '[[ $(nmcli radio wifi) == \"enabled\" ]] && echo true || echo false'"
+        },
+        {
+          "label": "󰂯",
+          "type": "toggle",
+          "active": true,
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && bluetoothctl power on || bluetoothctl power off'",
+          "update-command": "sh -c 'bluetoothctl show 2>/dev/null | grep -q Powered:.*yes && echo true || echo false'"
+        },
+        {
+          "label": "󰌾",
+          "type": "button",
+          "command": "/usr/sbin/swaylock -f"
+        },
+        {
+          "label": "󰐥",
+          "type": "button",
+          "command": "/home/tuff/.local/bin/niri-power-menu"
+        }
+      ]
+    },
+    "mpris": {
+      "blacklist": [],
+      "autohide": false,
+      "show-album-art": "always",
+      "loop-carousel": false
+    },
+    "volume": {
+      "label": "󰕾",
+      "device": "auto",
+      "show-value": true
+    },
+    "notifications": {
+      "vexpand": true
+    },
+    "calendar": {
+      "show-day-label": true,
+      "show-date-label": true,
+      "show-week-numbers": false
+    }
+  }
+}

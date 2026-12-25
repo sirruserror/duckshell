@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# duckshell — Niri Settings GUI launcher.
+set -euo pipefail
+exec python3 "$HOME/.config/niri-settings/niri_settings.py" "$@"

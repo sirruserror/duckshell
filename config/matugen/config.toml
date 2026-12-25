@@ -1,0 +1,42 @@
+[config]
+version_check = false
+
+[templates.waybar]
+input_path = '~/.config/matugen/templates/waybar/colors.css'
+output_path = '~/.config/waybar/colors.css'
+
+[templates.fuzzel]
+input_path = '~/.config/matugen/templates/fuzzel/theme.ini'
+output_path = '~/.config/fuzzel/theme.ini'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty/theme.conf'
+output_path = '~/.config/kitty/theme.conf'
+
+[templates.swaync]
+input_path = '~/.config/matugen/templates/swaync/style.css'
+output_path = '~/.config/swaync/style.css'
+
+[templates.swayosd]
+input_path = '~/.config/matugen/templates/swayosd/style.css'
+output_path = '~/.config/swayosd/style.css'
+
+[templates.power_menu]
+input_path = '~/.config/matugen/templates/power-menu/style.css'
+output_path = '~/.config/power-menu/style.css'
+
+[templates.swaylock]
+input_path = '~/.config/matugen/templates/swaylock/config'
+output_path = '~/.config/swaylock/config'
+
+[templates.niri_settings]
+input_path = '~/.config/matugen/templates/niri-settings/style.css'
+output_path = '~/.config/niri-settings/style.css'
+
+[templates.niri_ai]
+input_path = '~/.config/matugen/templates/niri-ai/style.css'
+output_path = '~/.config/niri-ai/style.css'
+
+[templates.niri_lock]
+input_path = '~/.config/matugen/templates/niri-lock/style.css'
+output_path = '~/.config/niri-lock/style.css'

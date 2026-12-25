@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Set the wallpaper(s), rebuild the monochrome palette and update lock backgrounds.
+# Usage: wallpaper-set [main-image [side-image]]
+set -euo pipefail
+
+default_main="$HOME/.config/niri/wallpapers/aurora-swan-main.png"
+default_side="$HOME/.config/niri/wallpapers/aurora-swan-side.png"
+
+main="${1:-$default_main}"
+if [ "$#" -ge 2 ]; then
+    side="$2"
+elif [ "$#" -eq 1 ]; then
+    side="$1"
+else
+    side="$default_side"
+fi
+
+[ -f "$main" ] || { echo "wallpaper-set: missing $main" >&2; exit 1; }
+[ -f "$side" ] || { echo "wallpaper-set: missing $side" >&2; exit 1; }
+
+main=$(realpath "$main")
+side=$(realpath "$side")
+
+printf '%s\n' "$main" > "$HOME/.config/niri/.current-wallpaper-main"
+printf '%s\n' "$side" > "$HOME/.config/niri/.current-wallpaper-side"
+
+# Regenerate monochrome lock-screen backgrounds (blurred + darkened).
+if command -v ffmpeg >/dev/null 2>&1; then
+    ffmpeg -hide_banner -loglevel error -y -i "$main" \
+        -vf "gblur=sigma=22,eq=brightness=0.06:contrast=1.06:gamma=1.32,format=gray,format=rgb24" \
+        -frames:v 1 "$HOME/.config/niri/wallpapers/aurora-swan-lock-main.png"
+    ffmpeg -hide_banner -loglevel error -y -i "$side" \
+        -vf "gblur=sigma=22,eq=brightness=0.06:contrast=1.06:gamma=1.32,format=gray,format=rgb24" \
+        -frames:v 1 "$HOME/.config/niri/wallpapers/aurora-swan-lock-side.png"
+fi
+
+if ! pgrep -f 'parallax_wallpaper.py' >/dev/null 2>&1; then
+    "$HOME/.local/bin/start-wallpaper"
+fi
+
+"$HOME/.local/bin/theme-refresh" "$main"

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Niri Settings
+Comment=duckshell settings GUI
+Exec=/home/tuff/.local/bin/niri-settings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupWMClass=niri-settings

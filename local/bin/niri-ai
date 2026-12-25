@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# duckshell — local AI overlay; single-instance toggle.
+set -euo pipefail
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/niri-ai.pid"
+if [ -f "$pidfile" ]; then
+    pid=$(cat "$pidfile" 2>/dev/null || true)
+    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null \
+        && tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -q 'assistant.py'; then
+        kill -USR1 "$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
+        exit 0
+    fi
+    rm -f "$pidfile"
+fi
+exec python3 "$HOME/.config/niri-ai/assistant.py" "$@"

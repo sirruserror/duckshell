@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# duckshell Spotlight — animated macOS Spotlight-style launcher.
+set -euo pipefail
+export LD_PRELOAD="/usr/lib/libgtk4-layer-shell.so${LD_PRELOAD:+:$LD_PRELOAD}"
+exec python3 "$HOME/.config/spotlight/spotlight.py" "$@"

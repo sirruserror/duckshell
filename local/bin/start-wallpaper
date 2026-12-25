@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Apply the saved wallpapers to both outputs via the cursor-parallax renderer.
+set -euo pipefail
+
+pkill -x awww-daemon >/dev/null 2>&1 || true
+setsid -f "$HOME/.local/bin/niri-wallpaper" >/dev/null 2>&1 || true

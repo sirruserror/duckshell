@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Launch the click-through crosshair overlay daemon, detached.
+set -euo pipefail
+
+log="${XDG_RUNTIME_DIR:-/tmp}/niri-crosshair.log"
+setsid -f /usr/bin/python3 /home/tuff/.config/niri-crosshair/crosshair.py </dev/null >"$log" 2>&1

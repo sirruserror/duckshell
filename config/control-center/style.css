@@ -1,0 +1,273 @@
+/* duckshell — Control Centre (monochrome, animated) */
+
+* {
+  font-family: "Iosevka Nerd Font", "Inter", sans-serif;
+  font-size: 13px;
+}
+
+window#niri-control-center {
+  background-color: transparent;
+}
+
+.cc-window {
+  background-color: transparent;
+}
+
+.cc-panel {
+  background-color: rgba(11, 11, 11, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.cc-header {
+  padding: 2px 2px 8px 4px;
+}
+
+.cc-title {
+  font-family: "Inter", sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.cc-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8f8f8f;
+}
+
+.cc-close {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 9px;
+  padding: 5px 11px;
+  color: #e6e6e6;
+  font-weight: 600;
+  transition: all 200ms ease;
+}
+
+.cc-close:hover {
+  background: #ffffff;
+  color: #1b1b1b;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.18);
+}
+
+.cc-cards {
+  padding: 2px 2px 4px 2px;
+}
+
+.cc-card {
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 14px;
+  transition: all 220ms ease;
+}
+
+.cc-card:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.cc-card-icon {
+  font-size: 18px;
+  color: #e0e0e0;
+  min-width: 24px;
+  transition: all 180ms ease;
+}
+
+.cc-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cc-card-sub {
+  font-size: 11px;
+  color: #8f8f8f;
+}
+
+.cc-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cfcfcf;
+}
+
+.cc-quick-grid {
+  padding: 0;
+}
+
+.cc-quick-button {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+  padding: 12px 6px;
+  color: #e0e0e0;
+  transition: all 220ms ease;
+}
+
+.cc-quick-button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.cc-quick-button:active {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.cc-quick-button.active {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #1b1b1b;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
+}
+
+.cc-quick-button.active label {
+  color: #1b1b1b;
+}
+
+.cc-quick-button:disabled {
+  opacity: 0.5;
+}
+
+.cc-quick-icon {
+  font-size: 21px;
+}
+
+.cc-quick-label {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cc-icon-button {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+  padding: 3px 9px;
+  color: #e0e0e0;
+  transition: all 180ms ease;
+}
+
+.cc-icon-button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.cc-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #e6e6e6;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 200ms ease;
+}
+
+.cc-secondary:hover {
+  background-color: #ffffff;
+  color: #1b1b1b;
+}
+
+.cc-secondary:disabled {
+  opacity: 0.45;
+}
+
+.cc-cal-head {
+  font-size: 10px;
+  font-weight: 700;
+  color: #8f8f8f;
+  padding: 2px 0;
+}
+
+.cc-cal-day {
+  font-size: 12px;
+  color: #d6d6d6;
+  padding: 4px 0;
+  border-radius: 7px;
+  transition: all 160ms ease;
+}
+
+.cc-cal-day.today {
+  background-color: #ffffff;
+  color: #1b1b1b;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.24);
+}
+
+.cc-footer {
+  font-size: 10px;
+  color: #808080;
+  padding-top: 2px;
+}
+
+/* switches */
+switch {
+  background-color: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  min-width: 44px;
+  min-height: 24px;
+  transition: all 200ms ease;
+}
+
+switch:checked {
+  background-color: #ffffff;
+}
+
+switch slider {
+  background-color: #c6c6c6;
+  border-radius: 5px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px;
+  transition: all 200ms ease;
+}
+
+switch:checked slider {
+  background-color: #1b1b1b;
+}
+
+/* volume slider */
+scale trough {
+  min-height: 6px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.14);
+  transition: all 160ms ease;
+}
+
+scale highlight {
+  min-height: 6px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  transition: all 160ms ease;
+}
+
+scale slider {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  min-width: 14px;
+  min-height: 14px;
+  transition: all 160ms ease;
+}
+
+scale slider:hover {
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+}
+
+scrollbar slider {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  min-width: 6px;
+  min-height: 6px;
+  transition: all 160ms ease;
+}
+
+scrolledwindow, viewport {
+  background: transparent;
+}

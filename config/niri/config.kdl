@@ -1,0 +1,636 @@
+//
+// Niri config — "duckshell" monochrome edition
+// Inspired by Caelestia, end-4, ML4W and gentoolarp shells.
+//
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+        repeat-delay 250
+        repeat-rate 35
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+        dwt
+    }
+
+    mouse {
+        accel-profile "flat"
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+// Main monitor (1440p 200Hz)
+output "DP-1" {
+    mode "2560x1440@199.999"
+    scale 1
+    transform "normal"
+    position x=1080 y=0
+    variable-refresh-rate on-demand=true
+    focus-at-startup
+}
+
+// Left monitor (vertical)
+output "HDMI-A-1" {
+    mode "1920x1080@75.003"
+    scale 1
+    transform "270"
+    position x=0 y=0
+}
+
+layout {
+    gaps 10
+
+    center-focused-column "on-overflow"
+    always-center-single-column
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 0.8
+        proportion 1.0
+    }
+
+    default-column-width { proportion 1.0; }
+
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    default-column-display "normal"
+
+    focus-ring {
+        off
+    }
+
+    border {
+        width 2
+        active-gradient from="#ffffff" to="#8a8a8a" angle=45 relative-to="workspace-view" in="oklab"
+        inactive-color "#ffffff12"
+        urgent-gradient from="#ffffff" to="#c6c6c6" angle=45 relative-to="workspace-view"
+    }
+
+    shadow {
+        on
+        softness 38
+        spread 0
+        offset x=0 y=10
+        color "#000000a8"
+        inactive-color "#0000006e"
+    }
+
+    tab-indicator {
+        hide-when-single-tab
+        place-within-column
+        gap 8
+        width 4
+        length total-proportion=1.0
+        position "right"
+        gaps-between-tabs 3
+        corner-radius 6
+        active-gradient from="#ffffff" to="#9a9a9a" angle=45 relative-to="workspace-view"
+        inactive-color "#ffffff26"
+        urgent-gradient from="#ffffff" to="#c6c6c6" angle=45 relative-to="workspace-view"
+    }
+
+    insert-hint {
+        gradient from="#ffffff80" to="#a1a1a180" angle=45 relative-to="workspace-view"
+    }
+
+    struts {
+        // waybar reserves its own space
+    }
+}
+
+spawn-at-startup "waybar"
+spawn-sh-at-startup "sleep 1.2; /home/tuff/.local/bin/apply-monitor-config >> /tmp/apply-monitor-config.log 2>&1"
+spawn-sh-at-startup "/home/tuff/.local/bin/start-wallpaper"
+spawn-at-startup "/home/tuff/.local/bin/niri-crosshair"
+spawn-at-startup "swaync"
+spawn-at-startup "swayosd-server"
+spawn-at-startup "swayidle" "-w" "-C" "/home/tuff/.config/swayidle/config"
+spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
+spawn-at-startup "xwayland-satellite"
+spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
+spawn-at-startup "/usr/lib/pam_kwallet_init"
+spawn-at-startup "ksecretd"
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+hotkey-overlay {
+    skip-at-startup
+    hide-not-bound
+}
+
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 24
+    hide-after-inactive-ms 8000
+}
+
+environment {
+    // Wayland / desktop
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_TYPE "wayland"
+    QT_QPA_PLATFORM "wayland;xcb"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    MOZ_ENABLE_WAYLAND "1"
+    NIXOS_OZONE_WL "1"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    GTK_THEME "Breeze-Dark"
+    XCURSOR_THEME "Bibata-Modern-Ice"
+    XCURSOR_SIZE "24"
+
+    // Gaming / performance
+    __GL_GSYNC_ALLOWED "1"
+    __GL_VRR_ALLOWED "1"
+    PROTON_ENABLE_WAYLAND "1"
+    PROTON_USE_NTSYNC "1"
+    SDL_VIDEODRIVER "wayland,x11"
+}
+
+// ── Overview ────────────────────────────────────────────────────────────────
+overview {
+    zoom 0.35
+    backdrop-color "#050505"
+    workspace-shadow {
+        softness 60
+        spread 12
+        offset x=0 y=18
+        color "#000000c0"
+    }
+}
+
+// ── Blur ────────────────────────────────────────────────────────────────────
+blur {
+    passes 4
+    offset 4.0
+    noise 0.02
+    saturation 1.0
+}
+
+// ── Animations ──────────────────────────────────────────────────────────────
+animations {
+    workspace-switch {
+        spring damping-ratio=0.90 stiffness=500 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 360
+        curve "cubic-bezier" 0.16 1 0.3 1
+    }
+    window-close {
+        duration-ms 240
+        curve "cubic-bezier" 0.4 0 1 1
+    }
+    horizontal-view-movement {
+        spring damping-ratio=0.90 stiffness=520 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=0.90 stiffness=620 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=0.90 stiffness=620 epsilon=0.0001
+    }
+    config-notification-open-close {
+        spring damping-ratio=0.72 stiffness=700 epsilon=0.001
+    }
+    exit-confirmation-open-close {
+        spring damping-ratio=0.78 stiffness=520 epsilon=0.01
+    }
+    screenshot-ui-open {
+        duration-ms 260
+        curve "ease-out-cubic"
+    }
+    overview-open-close {
+        spring damping-ratio=0.90 stiffness=520 epsilon=0.0001
+    }
+    recent-windows-close {
+        spring damping-ratio=0.90 stiffness=650 epsilon=0.001
+    }
+}
+
+// ── Gestures ────────────────────────────────────────────────────────────────
+gestures {
+    hot-corners {
+        off
+    }
+    dnd-edge-view-scroll {
+        trigger-width 40
+        delay-ms 80
+        max-speed 2000
+    }
+    dnd-edge-workspace-switch {
+        trigger-height 60
+        delay-ms 80
+        max-speed 2000
+    }
+}
+
+// ── Window rules ────────────────────────────────────────────────────────────
+// Base glass look for every window.
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+    draw-border-with-background false
+    background-effect {
+        blur true
+        noise 0.018
+        saturation 1.0
+    }
+    opacity 0.94
+}
+
+window-rule {
+    match is-active=true
+    opacity 0.98
+}
+
+window-rule {
+    match is-active=false
+    opacity 0.90
+}
+
+// Terminals control their own translucency (kitty background_opacity).
+window-rule {
+    match app-id=r#"^(kitty|Alacritty|foot)$"#
+    opacity 1.0
+    background-effect {
+        blur true
+        noise 0.016
+        saturation 1.0
+    }
+}
+
+// Games: opaque, square, no blur/border/shadow/focus ring — maximum frame rate.
+window-rule {
+    match app-id=r#"(?i)(steam_app_|gamescope|dota2|cs2|hl2|wine|proton)"#
+    open-fullscreen true
+    default-column-width { proportion 1.0; }
+    opacity 1.0
+    geometry-corner-radius 0
+    clip-to-geometry false
+    variable-refresh-rate true
+    border {
+        off
+    }
+    shadow {
+        off
+    }
+    focus-ring {
+        off
+    }
+    background-effect {
+        blur false
+    }
+}
+
+// Steam notification toasts sit bottom-right.
+window-rule {
+    match app-id=r#"^steam$"# title=r#"^notificationtoasts_.*"#
+    default-floating-position x=12 y=12 relative-to="bottom-right"
+    open-focused false
+    geometry-corner-radius 12
+}
+
+window-rule {
+    match app-id=r#"^steam$"#
+    opacity 1.0
+}
+
+// Floating utility windows.
+window-rule {
+    match app-id=r#"^(pavucontrol|pwvucontrol|nm-connection-editor|blueman-manager|org\.kde\.polkit-kde-authentication-agent-1|org\.kde\.kwalletmanager)$"#
+    open-floating true
+    opacity 1.0
+}
+
+// Picture-in-picture.
+window-rule {
+    match app-id=r#"(firefox|waterfox|net\.waterfox\.waterfox|zen)"# title="^Picture-in-Picture$"
+    open-floating true
+    geometry-corner-radius 12
+}
+
+// Niri Settings GUI: floating glass window.
+window-rule {
+    match app-id=r#"^niri-settings$"#
+    open-floating true
+    opacity 1.0
+    geometry-corner-radius 18
+    clip-to-geometry true
+    background-effect {
+        blur true
+        noise 0.016
+        saturation 1.0
+    }
+}
+
+// ── Layer rules ─────────────────────────────────────────────────────────────
+// Waybar pop-up menus and tooltips: frosted glass.
+layer-rule {
+    match namespace="^waybar$"
+    popups {
+        geometry-corner-radius 12
+        opacity 0.98
+        background-effect {
+            blur true
+            xray false
+            noise 0.02
+            saturation 1.0
+        }
+    }
+}
+
+// Fuzzel — frosted duckshell launcher.
+layer-rule {
+    match namespace="^(launcher|fuzzel)$"
+    geometry-corner-radius 16
+    shadow {
+        on
+        softness 36
+        spread 2
+        offset x=0 y=10
+        color "#000000b8"
+    }
+    background-effect {
+        blur true
+        xray true
+        noise 0.02
+        saturation 1.0
+    }
+}
+
+// SwayNC notification centre and toasts.
+layer-rule {
+    match namespace="^swaync-control-center$"
+    geometry-corner-radius 18
+    shadow {
+        on
+        softness 42
+        spread 2
+        offset x=0 y=14
+        color "#000000c0"
+    }
+    background-effect {
+        blur true
+        xray true
+        noise 0.02
+        saturation 1.0
+    }
+}
+
+layer-rule {
+    match namespace="^swaync-notifications$"
+    geometry-corner-radius 14
+    shadow {
+        on
+        softness 30
+        spread 1
+        offset x=0 y=8
+        color "#000000a8"
+    }
+    background-effect {
+        blur true
+        xray false
+        noise 0.02
+        saturation 1.0
+    }
+}
+
+// SwayOSD — volume / brightness / media pill.
+layer-rule {
+    match namespace="^swayosd"
+    geometry-corner-radius 18
+    shadow {
+        on
+        softness 30
+        spread 0
+        offset x=0 y=8
+        color "#000000b0"
+    }
+    background-effect {
+        blur true
+        xray false
+        noise 0.02
+        saturation 1.0
+    }
+}
+
+// Control Centre — animated right-side drawer (no backdrop blur).
+layer-rule {
+    match namespace="^niri-control-center$"
+    geometry-corner-radius 18
+    shadow {
+        on
+        softness 42
+        spread 2
+        offset x=0 y=14
+        color "#000000c0"
+    }
+}
+
+// Local AI overlay — full-screen frosted backdrop.
+layer-rule {
+    match namespace="^niri-ai$"
+    background-effect {
+        blur true
+        xray true
+        noise 0.02
+        saturation 1.0
+    }
+}
+
+// Power menu — full-screen frosted overlay behind avatar + buttons.
+layer-rule {
+    match namespace="^power-menu$"
+    background-effect {
+        blur true
+        xray true
+        noise 0.02
+        saturation 1.0
+    }
+}
+
+// ── Key bindings ────────────────────────────────────────────────────────────
+binds {
+    // Help
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Apps
+    Mod+Return hotkey-overlay-title="Open terminal" { spawn "kitty"; }
+    Mod+A hotkey-overlay-title="App launcher" { spawn "/home/tuff/.local/bin/spotlight"; }
+    Mod+D hotkey-overlay-title="App launcher" { spawn "/home/tuff/.local/bin/spotlight"; }
+    Mod+E hotkey-overlay-title="File manager" { spawn "thunar"; }
+    Mod+B hotkey-overlay-title="Browser" { spawn "net.waterfox.waterfox"; }
+
+    // Session / window
+    Mod+Q { close-window; }
+    Mod+Shift+E { quit; }
+    Mod+Escape hotkey-overlay-title="Power menu" { spawn "/home/tuff/.local/bin/niri-power-menu"; }
+    Mod+P hotkey-overlay-title="Power menu" { spawn "/home/tuff/.local/bin/niri-power-menu"; }
+
+    // Shell panels
+    Mod+N hotkey-overlay-title="Control centre" { spawn "/home/tuff/.local/bin/niri-control-center"; }
+    Mod+Shift+N hotkey-overlay-title="Control centre" { spawn "/home/tuff/.local/bin/niri-control-center"; }
+    Mod+Shift+C hotkey-overlay-title="Clipboard history" { spawn "/home/tuff/.local/bin/clipboard-menu"; }
+    Mod+Shift+S hotkey-overlay-title="Region screenshot → clipboard" { spawn "/home/tuff/.local/bin/region-shot"; }
+    Mod+Shift+O hotkey-overlay-title="Toggle screen recording" { spawn "/home/tuff/.local/bin/screen-record"; }
+    Mod+Shift+X hotkey-overlay-title="Local AI assistant" { spawn "/home/tuff/.local/bin/niri-ai"; }
+    Mod+Alt+S hotkey-overlay-title="Niri Settings" { spawn "/home/tuff/.local/bin/niri-settings"; }
+    Mod+Alt+W hotkey-overlay-title="Quick wallpaper switcher" { spawn "/home/tuff/.local/bin/niri-settings" "--page" "wallpaper"; }
+    Mod+Alt+U hotkey-overlay-title="User settings" { spawn "/home/tuff/.local/bin/niri-settings" "--page" "user"; }
+    Mod+Alt+M hotkey-overlay-title="Monitor settings" { spawn "/home/tuff/.local/bin/niri-settings" "--page" "monitors"; }
+    Mod+Alt+D hotkey-overlay-title="Desktop settings" { spawn "/home/tuff/.local/bin/niri-settings" "--page" "desktop"; }
+    Mod+Alt+I hotkey-overlay-title="Idle & lock settings" { spawn "/home/tuff/.local/bin/niri-settings" "--page" "idle"; }
+    Mod+Alt+N hotkey-overlay-title="Notification settings" { spawn "/home/tuff/.local/bin/niri-settings" "--page" "notifications"; }
+    Mod+Alt+T hotkey-overlay-title="Terminal & launcher settings" { spawn "/home/tuff/.local/bin/niri-settings" "--page" "terminal"; }
+    Mod+Alt+C hotkey-overlay-title="Toggle crosshair" { spawn "/home/tuff/.local/bin/niri-crosshair-toggle"; }
+
+    // Lock
+    Mod+L hotkey-overlay-title="Lock screen" { spawn "/home/tuff/.local/bin/niri-lock"; }
+
+    // Audio / brightness (with SwayOSD feedback)
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower"; }
+    XF86AudioMute        allow-when-locked=true { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "swayosd-client" "--input-volume" "mute-toggle"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "swayosd-client" "--brightness" "raise"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "lower"; }
+
+    // Media keys
+    XF86AudioPlay allow-when-locked=true { spawn "swayosd-client" "--playerctl" "play-pause"; }
+    XF86AudioPause allow-when-locked=true { spawn "swayosd-client" "--playerctl" "play-pause"; }
+    XF86AudioStop allow-when-locked=true { spawn "swayosd-client" "--playerctl" "stop"; }
+    XF86AudioPrev allow-when-locked=true { spawn "swayosd-client" "--playerctl" "prev"; }
+    XF86AudioNext allow-when-locked=true { spawn "swayosd-client" "--playerctl" "next"; }
+
+    // Overview / workspaces
+    Mod+O repeat=false hotkey-overlay-title="Toggle overview" { toggle-overview; }
+    Mod+Tab { focus-workspace-previous; }
+    Mod+Page_Down { focus-workspace-down; }
+    Mod+Page_Up { focus-workspace-up; }
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up { move-column-to-workspace-up; }
+    Mod+Ctrl+U { move-column-to-workspace-down; }
+    Mod+Ctrl+I { move-column-to-workspace-up; }
+    Mod+Shift+Page_Down { move-workspace-down; }
+    Mod+Shift+Page_Up { move-workspace-up; }
+
+    // Focus / move (vim-style + arrows)
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-window-up; }
+    Mod+Down  { focus-window-down; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+Semicolon { focus-column-right; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Down  { move-window-down; }
+    Mod+Ctrl+H     { move-column-left; }
+    Mod+Ctrl+J     { move-window-down; }
+    Mod+Ctrl+K     { move-window-up; }
+    Mod+Ctrl+Semicolon { move-column-right; }
+
+    // Monitors
+    Mod+Shift+Left  { focus-monitor-left; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+Up    { focus-monitor-up; }
+    Mod+Shift+Down  { focus-monitor-down; }
+    Mod+Shift+H     { focus-monitor-left; }
+    Mod+Shift+J     { focus-monitor-down; }
+    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+L     { focus-monitor-right; }
+
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+
+    // Workspaces 1–9
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+    Mod+Shift+WheelScrollDown      { focus-column-right; }
+    Mod+Shift+WheelScrollUp        { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+
+    // Layout
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+M { maximize-window-to-edges; }
+    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+C { center-column; }
+    Mod+Ctrl+C { center-visible-columns; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+V { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+W { toggle-column-tabbed-display; }
+    Mod+Comma  { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+
+    // Screenshot
+    Print { screenshot; }
+    Shift+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+}

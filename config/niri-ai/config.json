@@ -1,0 +1,8 @@
+{
+  "endpoint": "http://127.0.0.1:11434",
+  "model": "bonsai-2:27b",
+  "whisper_model": "/home/tuff/.local/share/whisper/ggml-base.en.bin",
+  "temperature": 0.2,
+  "max_tool_rounds": 6,
+  "voice_auto_send": true
+}

@@ -1,0 +1,21 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Editor / OS
+.DS_Store
+*.swp
+
+# Logs and runtime state
+*.log
+config/niri/.current-wallpaper-main
+config/niri/.current-wallpaper-side
+config/spotlight/history
+config/niri-settings/thumbs/
+config/niri-settings/email.json
+config/niri-settings/preferences.json
+config/power-menu/user.json
+config/power-menu/avatar.png
+
+# Untracked local installs
+local/opt/

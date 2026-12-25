@@ -1,0 +1,13 @@
+{
+  "color": "#ed333b",
+  "dot_radius": 6,
+  "enabled": false,
+  "gap": 2,
+  "offset_x": 0,
+  "offset_y": 0,
+  "opacity": 1.0,
+  "outline": true,
+  "size": 4,
+  "style": "cross",
+  "thickness": 3
+}

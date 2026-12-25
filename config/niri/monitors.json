@@ -1,0 +1,24 @@
+{
+  "DP-1": {
+    "enabled": true,
+    "mode": "2560x1440@199.999",
+    "scale": 1.0,
+    "transform": "normal",
+    "position": [
+      1080,
+      0
+    ],
+    "vrr": "off"
+  },
+  "HDMI-A-1": {
+    "enabled": true,
+    "mode": "1920x1080@75.003",
+    "scale": 1.0,
+    "transform": "270",
+    "position": [
+      0,
+      0
+    ],
+    "vrr": "off"
+  }
+}

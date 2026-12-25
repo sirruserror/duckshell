@@ -1,0 +1,9 @@
+[server]
+top_margin = 0.85
+min_brightness = 5
+max_volume = 150
+show_percentage = true
+keyboard_backlight = true
+duration = 1600
+
+[client]

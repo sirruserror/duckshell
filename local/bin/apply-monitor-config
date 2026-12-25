@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Apply saved dynamic monitor settings from ~/.config/niri/monitors.json."""
+import json
+import os
+import subprocess
+import time
+
+HOME = os.path.expanduser("~")
+CONFIG = os.path.join(HOME, ".config/niri/monitors.json")
+
+
+def run(args):
+    try:
+        return subprocess.run(
+            args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=8
+        )
+    except Exception as exc:
+        return subprocess.CompletedProcess(args, 1, "", str(exc))
+
+
+def main():
+    try:
+        with open(CONFIG) as handle:
+            saved = json.load(handle)
+    except Exception:
+        return
+    if not isinstance(saved, dict) or not saved:
+        return
+    proc = run(["niri", "msg", "-j", "outputs"])
+    if proc.returncode != 0:
+        return
+    try:
+        connected = json.loads(proc.stdout)
+    except Exception:
+        return
+    for name, state in saved.items():
+        if name not in connected or not isinstance(state, dict):
+            continue
+        if not state.get("enabled", True):
+            run(["niri", "msg", "output", name, "off"])
+            continue
+        run(["niri", "msg", "output", name, "on"])
+        if state.get("mode"):
+            run(["niri", "msg", "output", name, "mode", str(state["mode"])])
+        if state.get("scale") is not None:
+            run(["niri", "msg", "output", name, "scale", f"{float(state['scale']):.2f}"])
+        if state.get("transform"):
+            run(["niri", "msg", "output", name, "transform", str(state["transform"])])
+        pos = state.get("position")
+        if isinstance(pos, list) and len(pos) == 2:
+            run(["niri", "msg", "output", name, "position", "set", str(int(pos[0])), str(int(pos[1]))])
+        out = connected.get(name, {})
+        if out.get("vrr_supported") and state.get("vrr"):
+            if state["vrr"] == "on-demand":
+                run(["niri", "msg", "output", name, "vrr", "--on-demand", "on"])
+            elif state["vrr"] == "on":
+                run(["niri", "msg", "output", name, "vrr", "on"])
+            else:
+                run(["niri", "msg", "output", name, "vrr", "off"])
+        time.sleep(0.1)
+
+
+if __name__ == "__main__":
+    main()
